@@ -7,6 +7,14 @@
 
 Repository: [github.com/jorodriguezpr/fhir_x12_platform](https://github.com/jorodriguezpr/fhir_x12_platform)
 
+## Developer notes
+
+This project integrates multiple projects I worked on for months during 2025–2026. It is a personal project to
+learn and gain more experience with the HL7 FHIR standard, and with how to integrate a FHIR server with an existing
+HIPAA X12 / CAQH gateway that I built as another learning challenge.
+
+## What it is
+
 An open-source healthcare interoperability platform built on **HL7 FHIR R4**. Payers, providers and their
 systems use it to check **eligibility**, submit and follow **claims**, keep a **provider directory** and
 reconcile **payments**. It does this through three interfaces that share **one FHIR store**:
