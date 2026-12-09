@@ -95,6 +95,7 @@ portal and sample data. Each component's own README describes its configuration 
 |---|---|---|
 | FHIR server | `mvn test` (in `fhir-server/`) | payer mapping and rules, eligibility with plans, SMART scopes and tokens, upstream HAPI tests |
 | X12 gateway | `mvn test` (in `x12-gateway/`) | X12 reader/writer, 999/TA1, 270→271, 276→277, SOAP endpoint; every X12 output is re-read by an independent parser |
+| X12 gateway | SoapUI `x12-gateway/soapui-tests/core-conformance-soapui-project.xml` | CAQH CORE conformance: envelope rules, 270/271, 276/277 (3 test cases, 30 steps, 146 assertions) |
 | Portal | `php artisan test` (in `portal/`) | sign-in, pages, record management, payments |
 
 ## Test data

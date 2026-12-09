@@ -75,14 +75,25 @@ X12 ↔ FHIR conventions (identifier systems, extensions): see the platform's `d
 
 * `mvn test` – 27 tests: X12 reader/writer/999, 270→271 and 276→277 with in-memory payer data, the SOAP
   endpoint in Spring. Every interchange the gateway writes is re-read with the independent StAEDI parser.
-* CAQH CORE scenarios: no SoapUI suite is included. Run your own against the running gateway
-  (`https://localhost:8443/icgrtcore/services/Core`, SOAP 1.2, a partner account in the WS-Security
-  UsernameToken) after loading the CAQH test data:
+* CAQH CORE conformance tests (SoapUI, `soapui-tests/core-conformance-soapui-project.xml`), written for this
+  project against the running gateway and the fictitious CAQH test data:
+  - CORE envelope (Connectivity Rule vC2.2.0): a valid request, every required field missing, batch mode,
+    an unknown payload type, a wrong partner password and a missing WS-Security header;
+  - 270/271: subscriber, dependent with its own member id, dependent in the 2000D loop, AAA 72/73/71/58,
+    ended coverage (EB 6), unknown payer (AAA 79), invalid 270 (999 reject);
+  - 276/277: claims found by payer claim number and by patient control number, a pending claim, claim not
+    found (D0:599, D0:35), unknown subscriber (D0:26), provider and payer (E0:24).
 
   ```powershell
   python tools\load_caqh_test_data.py          # idempotent; tagged urn:fhir-portal:dataset|caqh-test
   # --replace first removes an earlier copy of the data set (use it after keys or identifiers changed)
+  $s = Get-Content <platform>\keycloak\local-secrets.json -Raw | ConvertFrom-Json
+  & '<SoapUI>\bin\testrunner.bat' -r -a "-PpartnerPassword=$($s.x12PartnerPassword)" soapui-tests\core-conformance-soapui-project.xml
   ```
+
+  Project properties: `endpoint`, `partnerUser` (default `test_270`) and `partnerPassword` (give it at run time;
+  never save it in the file). Result 2026-12-09: 3 test cases, 30 steps, 146 assertions, 0 failed.
+  `tools/make_core_soapui_suite.py` generates the project (`--probe <password>` runs the same checks in Python).
 
 ### Test data
 
