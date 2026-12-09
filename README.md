@@ -79,6 +79,74 @@ comes from the FHIR server's own eligibility check (`CoverageEligibilityRequest/
   request is recorded as a FHIR `AuditEvent` without its payload, and no secret is stored in the source.
 - **Standard FHIR**: every resource type keeps the full FHIR behaviour (search, history, transactions, `$validate`).
 
+## Screenshots
+
+All data shown is fictitious sample data. Click an image for the full size.
+
+### Sign-in (SMART on FHIR / OpenID Connect)
+
+<table>
+<tr><td width="50%"><a href="docs/screenshots/01-sign-in.png"><img src="docs/screenshots/01-sign-in.png" alt="Portal sign-in page"></a><br><sub>Portal sign-in page</sub></td><td width="50%"><a href="docs/screenshots/02-keycloak-sign-in.png"><img src="docs/screenshots/02-keycloak-sign-in.png" alt="Keycloak sign-in (OAuth 2.0 / OpenID Connect)"></a><br><sub>Keycloak sign-in (OAuth 2.0 / OpenID Connect)</sub></td></tr>
+</table>
+
+### Staff: patients, eligibility, claims, payments
+
+<table>
+<tr><td width="50%"><a href="docs/screenshots/03-dashboard.png"><img src="docs/screenshots/03-dashboard.png" alt="Dashboard: patients, coverage, claims, eligibility checks and payments"></a><br><sub>Dashboard: patients, coverage, claims, eligibility checks and payments</sub></td><td width="50%"><a href="docs/screenshots/04-patients.png"><img src="docs/screenshots/04-patients.png" alt="Patients: search by name, member ID, record or contract number"></a><br><sub>Patients: search by name, member ID, record or contract number</sub></td></tr>
+<tr><td width="50%"><a href="docs/screenshots/05-patient.png"><img src="docs/screenshots/05-patient.png" alt="Patient: coverage in force, claims and eligibility history"></a><br><sub>Patient: coverage in force, claims and eligibility history</sub></td><td width="50%"><a href="docs/screenshots/06-eligibility-check.png"><img src="docs/screenshots/06-eligibility-check.png" alt="Eligibility check: CoverageEligibilityRequest/$submit"></a><br><sub>Eligibility check: CoverageEligibilityRequest/$submit</sub></td></tr>
+<tr><td width="50%"><a href="docs/screenshots/07-eligibility-result.png"><img src="docs/screenshots/07-eligibility-result.png" alt="Eligibility result: coverage, plan and benefits"></a><br><sub>Eligibility result: coverage, plan and benefits</sub></td><td width="50%"><a href="docs/screenshots/09-claims.png"><img src="docs/screenshots/09-claims.png" alt="Claims and pre-authorizations with their adjudication"></a><br><sub>Claims and pre-authorizations with their adjudication</sub></td></tr>
+<tr><td width="50%"><a href="docs/screenshots/10-claim.png"><img src="docs/screenshots/10-claim.png" alt="Claim: services billed and adjudication (what the plan pays)"></a><br><sub>Claim: services billed and adjudication (what the plan pays)</sub></td><td width="50%"><a href="docs/screenshots/11-new-claim.png"><img src="docs/screenshots/11-new-claim.png" alt="New claim: Claim/$submit to the plan"></a><br><sub>New claim: Claim/$submit to the plan</sub></td></tr>
+<tr><td width="50%"><a href="docs/screenshots/12-new-payment.png"><img src="docs/screenshots/12-new-payment.png" alt="Recording a payment from a plan"></a><br><sub>Recording a payment from a plan</sub></td><td width="50%"><a href="docs/screenshots/12-payment.png"><img src="docs/screenshots/12-payment.png" alt="Payment check: paid amounts against the adjudicated amounts"></a><br><sub>Payment check: paid amounts against the adjudicated amounts</sub></td></tr>
+<tr><td width="50%"><a href="docs/screenshots/14-providers.png"><img src="docs/screenshots/14-providers.png" alt="Provider directory (practitioners with NPI)"></a><br><sub>Provider directory (practitioners with NPI)</sub></td><td width="50%"><a href="docs/screenshots/15-organizations.png"><img src="docs/screenshots/15-organizations.png" alt="Organizations: insurance companies and facilities"></a><br><sub>Organizations: insurance companies and facilities</sub></td></tr>
+</table>
+
+### Insurance company staff and patients
+
+<table>
+<tr><td width="50%"><a href="docs/screenshots/23-insurer-view.png"><img src="docs/screenshots/23-insurer-view.png" alt="Insurance company staff (role fhir-insurer)"></a><br><sub>Insurance company staff (role fhir-insurer)</sub></td><td width="50%"><a href="docs/screenshots/24-patient-view.png"><img src="docs/screenshots/24-patient-view.png" alt="Patient view: own coverage and claims only (SMART patient scopes)"></a><br><sub>Patient view: own coverage and claims only (SMART patient scopes)</sub></td></tr>
+<tr><td width="50%"><a href="docs/screenshots/16-organization.png"><img src="docs/screenshots/16-organization.png" alt="Insurance company with its provider network"></a><br><sub>Insurance company with its provider network</sub></td><td width="50%"><a href="docs/screenshots/25-about.png"><img src="docs/screenshots/25-about.png" alt="About: version, developer, components and credits"></a><br><sub>About: version, developer, components and credits</sub></td></tr>
+</table>
+
+### Administration
+
+<table>
+<tr><td width="50%"><a href="docs/screenshots/17-admin-overview.png"><img src="docs/screenshots/17-admin-overview.png" alt="Overview: payer database import and eligibility feeds (schedules, runs)"></a><br><sub>Overview: payer database import and eligibility feeds (schedules, runs)</sub></td><td width="50%"><a href="docs/screenshots/18-admin-certificate.png"><img src="docs/screenshots/18-admin-certificate.png" alt="Certificate: one TLS certificate for all apps, checked and replaced without restarts"></a><br><sub>Certificate: one TLS certificate for all apps, checked and replaced without restarts</sub></td></tr>
+<tr><td width="50%"><a href="docs/screenshots/19-admin-settings.png"><img src="docs/screenshots/19-admin-settings.png" alt="Settings: public and internal addresses, HTTPS, CORS, apps and change log"></a><br><sub>Settings: public and internal addresses, HTTPS, CORS, apps and change log</sub></td><td width="50%"><a href="docs/screenshots/20-admin-feed-source.png"><img src="docs/screenshots/20-admin-feed-source.png" alt="Feed source: an insurer's eligibility table"></a><br><sub>Feed source: an insurer's eligibility table</sub></td></tr>
+<tr><td width="50%"><a href="docs/screenshots/21-admin-x12-partners.png"><img src="docs/screenshots/21-admin-x12-partners.png" alt="X12 trading partners (CAQH CORE accounts)"></a><br><sub>X12 trading partners (CAQH CORE accounts)</sub></td><td width="50%"><a href="docs/screenshots/22-admin-connections.png"><img src="docs/screenshots/22-admin-connections.png" alt="Connections: databases and client secret rotation"></a><br><sub>Connections: databases and client secret rotation</sub></td></tr>
+</table>
+
+<p align="center"><a href="docs/screenshots/26-dashboard-dark.png"><img src="docs/screenshots/26-dashboard-dark.png" alt="Dark mode" width="70%"></a><br><sub>Dark mode</sub></p>
+
+## X12 in action
+
+A real exchange with the gateway (CAQH CORE envelope, SOAP 1.2), with the fictitious member Elena Rivera of the
+CAQH test data. The 270 asks whether she is covered today (service type 30); the 271 is built from the FHIR
+store: the coverage in force (`EB*1`), the plan's group (`REF*6P`) and its cost sharing (`EB*C` deductibles), with
+names in the X12 basic character set.
+
+```text
+270 (request)                                             271 (response)
+ST*270*0001*005010X279A1~                                 ST*271*0001*005010X279A1~
+BHT*0022*13*CORE270-1*20261209*0124~                      BHT*0022*11*CORE270-1*20261209*0124~
+HL*1**20*1~                                               HL*1**20*1~
+NM1*PR*2*SAMPLE PAYER*****PI*990000001~                   NM1*PR*2*SAMPLE PAYER*****PI*990000001~
+HL*2*1*21*1~                                              HL*2*1*21*1~
+NM1*1P*2*NORTHSIDE COMMUNITY HOSPITAL*****XX*1990000022~  NM1*1P*2*NORTHSIDE COMMUNITY HOSPITAL*****XX*1990000022~
+HL*3*2*22*0~                                              HL*3*2*22*0~
+TRN*1*CORE270-1*91990000022~                              TRN*2*CORE270-1*91990000022~
+NM1*IL*1*RIVERA*ELENA****MI*70000000117~                  NM1*IL*1*RIVERA*ELENA****MI*70000000117~
+DMG*D8*19830817~                                          REF*6P*EOPR24~
+DTP*291*D8*20261209~                                      N3*100 CALLE EJEMPLO~
+EQ*30~                                                    N4*SAN JUAN*PR*00901~
+SE*13*0001~                                               DMG*D8*19830817*F~
+                                                          EB*1*IND*30*********W~
+                                                          EB*C*IND*30***23*0*****W~
+                                                          EB*C*IND*30***29*0*****W~
+                                                          EB*1*IND*AI***25******W~
+                                                          DTP*348*D8*20110101~
+                                                          SE*19*0001~
+```
+
 ## Getting started
 
 See **[INSTALL.md](INSTALL.md)** for installing the whole system: database, Keycloak, FHIR server, X12 gateway,
