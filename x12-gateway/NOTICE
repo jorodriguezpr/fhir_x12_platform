@@ -41,5 +41,5 @@ International and their use does not constitute endorsement by HL7.
 Test data
 -------------------------------------------------------------------------------
 All names, addresses, member ids, NPIs, tax ids and claim numbers in the test data
-(tools/caqh-test-data.json) and in the SoapUI suites are fictitious. Any
+(tools/caqh-test-data.json) are fictitious. Any
 resemblance to real persons or organizations is coincidental.

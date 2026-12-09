@@ -31,7 +31,8 @@ __pycache__/
 logs/
 !portal/storage/logs/
 *.log
-x12-gateway/soapui/results/
+# the CAQH CORE SoapUI suite is not distributed
+x12-gateway/soapui/
 RtIcCoreSoapBinding_TestSuite-*.txt
 
 # ---- IDE and OS files

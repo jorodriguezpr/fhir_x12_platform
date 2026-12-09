@@ -75,17 +75,14 @@ X12 ↔ FHIR conventions (identifier systems, extensions): see the platform's `d
 
 * `mvn test` – 27 tests: X12 reader/writer/999, 270→271 and 276→277 with in-memory payer data, the SOAP
   endpoint in Spring. Every interchange the gateway writes is re-read with the independent StAEDI parser.
-* CAQH CORE suite (SoapUI, `soapui/caqh-core-soapui-project.xml`) against the running gateway with the
-  CAQH test data loaded:
+* CAQH CORE scenarios: no SoapUI suite is included. Run your own against the running gateway
+  (`https://localhost:8443/icgrtcore/services/Core`, SOAP 1.2, a partner account in the WS-Security
+  UsernameToken) after loading the CAQH test data:
 
   ```powershell
   python tools\load_caqh_test_data.py          # idempotent; tagged urn:fhir-portal:dataset|caqh-test
   # --replace first removes an earlier copy of the data set (use it after keys or identifiers changed)
-  $s = Get-Content <platform>\keycloak\local-secrets.json -Raw | ConvertFrom-Json
-  & '<SoapUI>\bin\testrunner.bat' -r -a -j -fsoapui\results "-PpartnerPassword=$($s.x12PartnerPassword)" soapui\caqh-core-soapui-project.xml
   ```
-
-  Result 2026-12-08: 3 test cases, 51 steps, 295 assertions, 0 failed.
 
 ### Test data
 
@@ -93,22 +90,7 @@ X12 ↔ FHIR conventions (identifier systems, extensions): see the platform's `d
 their coverage, claims and claim statuses. **All names and identifiers are fictitious** (NPIs use the 19900
 range with a valid check digit; member ids start with 7; tax ids are 99000000x). FHIR keeps names in natural
 casing (`Rivera, Elena`); the gateway writes X12 text in upper case without accents (the X12 basic character
-set), so the suite's requests and assertions use upper case.
-
-### Changes made to the SoapUI suite (requests only; no assertion was changed)
-
-* Neutral payer name and id (`SAMPLE PAYER`, `990000001`) and suite names; endpoint `https://localhost:8443`;
-  the partner password is the project property `partnerPassword` instead of a fixed value; the old servers'
-  endpoints were removed.
-* 270 `RTTxRejectedWith999`: the request was a valid 270; its 2100A NM1 is now missing (→ 999 IK3 NM1 … 3).
-* 270 success cases (3): the requests now send the TRN and REF*EJ the assertions expect back, and ask about the
-  person the assertions expect (the dependents of policy 70000000117; the "no coverage" case asks for service
-  type 20, which the plan does not cover).
-* 276 `ByPatientCtrlNum` and `ByOnlyClmSrvDt`: the requests now search for the claim the assertions expect
-  (the second one also had an IEA control number that did not match its ISA).
-* 270 `RTTxSuccessSub271SubSpecificSrvType`: its closing tag was misspelled (invalid XML).
-* All person, provider and payer names and all member ids, NPIs and tax ids were replaced by fictitious ones,
-  in the requests and, identically, in the assertions that echo them.
+set), so X12 test requests and expected answers use upper case.
 
 ## History
 

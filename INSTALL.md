@@ -35,7 +35,7 @@ Start them in this order: database → Keycloak → FHIR server → X12 gateway 
 | Composer | 2 | portal |
 | Node.js | 20.19 or later (or 22.12 or later) | portal (building the CSS/JS) |
 | Python | 3.10 or later | loading the X12 test data |
-| SoapUI (open source) | 5.9 (optional) | running the CAQH CORE test suite |
+| SoapUI (open source) | 5.9 (optional) | running your own CAQH CORE test suite (not included) |
 
 Check them:
 
@@ -232,16 +232,11 @@ described in `fhir-server\docs\ELIGIBILITY-FEED.md`.
 | http://localhost:8080/fhir/Patient | `401`: a token is required |
 | http://localhost:8000 → sign in as `admin.demo` | the dashboard; Patients lists the sample data |
 | https://localhost:8443/icgrtcore/services/Core/Core.wsdl | the CAQH CORE WSDL |
-| SoapUI suite (below) | 3 test cases, 295 assertions, 0 failed (needs data set a) |
 
-```powershell
-cd <repo>\x12-gateway
-$s = Get-Content ..\fhir-server\keycloak\local-secrets.json -Raw | ConvertFrom-Json
-& '<SoapUI folder>\bin\testrunner.bat' -r -a "-PpartnerPassword=$($s.x12PartnerPassword)" soapui\caqh-core-soapui-project.xml
-```
-
-To open the suite in the SoapUI window instead, set the project property `partnerPassword` before you run it,
-and don't save the project afterwards, so that the password is not written into the file.
+**CAQH CORE tests**: no CAQH CORE test suite is included. To run your own (for example in SoapUI) against the
+gateway, use the endpoint `https://localhost:8443/icgrtcore/services/Core` (WSDL `.../Core/Core.wsdl`, SOAP 1.2)
+and a partner account in the WS-Security UsernameToken (Administration → X12 partners). Load the CAQH test data
+first (step 9a) so the members, providers and claims of your test cases exist.
 
 Unit tests: `mvn test` in `fhir-server` and in `x12-gateway`, and `php artisan test` in `portal`.
 
