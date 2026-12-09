@@ -1,0 +1,16 @@
+# Based on HAPI FHIR JPA Server Starter (Apache-2.0, Copyright Smile CDR, Inc. and the HAPI FHIR contributors).
+# Modified 2026 by Jose Rodriguez Arroyo <jrpcone@gmail.com> - https://github.com/jorodriguezpr - https://microrepair.net
+# SPDX-License-Identifier: Apache-2.0
+target/classes/
+target/failsafe-reports/
+target/generated-*
+target/maven-*
+target/ROOT
+target/test-classes/
+target/war
+target/jacoco.exec
+target/*.original
+.idea
+.git
+# local secrets
+config/secrets.yaml

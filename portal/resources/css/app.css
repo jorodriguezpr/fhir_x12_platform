@@ -1,0 +1,68 @@
+/*
+ * Based on the Laravel application skeleton (MIT, Copyright (c) Taylor Otwell).
+ * Modified 2026 by Jose Rodriguez Arroyo <jrpcone@gmail.com> - https://github.com/jorodriguezpr - https://microrepair.net; changes under Apache-2.0
+ * SPDX-License-Identifier: Apache-2.0 AND MIT
+ */
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* brand: teal -> cyan -> indigo */
+    --color-brand-50: oklch(0.98 0.02 185);
+    --color-brand-100: oklch(0.95 0.05 185);
+    --color-brand-200: oklch(0.91 0.08 185);
+    --color-brand-300: oklch(0.84 0.11 187);
+    --color-brand-400: oklch(0.77 0.13 188);
+    --color-brand-500: oklch(0.70 0.14 185);
+    --color-brand-600: oklch(0.60 0.13 190);
+    --color-brand-700: oklch(0.51 0.11 192);
+    --color-brand-800: oklch(0.43 0.09 193);
+    --color-brand-900: oklch(0.36 0.07 194);
+    --color-accent-400: oklch(0.70 0.16 275);
+    --color-accent-500: oklch(0.62 0.20 275);
+    --color-accent-600: oklch(0.53 0.19 272);
+
+    --radius-card: 1rem;
+    --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+}
+
+/* One brand gradient, used sparingly: logo, primary buttons, active indicator, sign-in panel. */
+@utility bg-brand-gradient {
+    background-image: linear-gradient(135deg, var(--color-brand-500), oklch(0.72 0.13 215), var(--color-accent-500));
+}
+
+/* Soft radial tinted glow behind KPI tiles (--tint-rgb set per color inline). */
+@utility bg-tint-glow {
+    background-image: radial-gradient(120% 90% at 85% 0%, rgb(var(--tint-rgb, 79 140 249) / 0.14), transparent 55%);
+}
+
+@layer base {
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+}
+
+@layer components {
+    /* Form field + focus ring shared by every input/select/textarea. */
+    .field {
+        @apply mt-1 w-full rounded-xl border border-slate-300/80 bg-white px-3 py-2 text-sm text-slate-800
+            shadow-sm transition placeholder:text-slate-400
+            focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30
+            dark:border-white/10 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500
+            dark:focus:border-brand-500 dark:focus:ring-brand-500/40;
+    }
+
+    /* Data table header row shared look. */
+    .table-head {
+        @apply bg-slate-50/60 text-left text-xs font-medium uppercase tracking-wide text-slate-500 dark:bg-white/5 dark:text-slate-400;
+    }
+}

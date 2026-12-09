@@ -1,0 +1,73 @@
+FHIR Interoperability Platform
+Copyright 2026 Jose Rodriguez Arroyo
+
+Developer: Jose Rodriguez Arroyo <jrpcone@gmail.com>
+GitHub:    https://github.com/jorodriguezpr
+Repository: https://github.com/jorodriguezpr/fhir_x12_platform
+Website:   https://microrepair.net
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+It consists of fhir-server/, x12-gateway/ and portal/; each folder's own NOTICE
+gives the details for that component. In summary:
+
+-------------------------------------------------------------------------------
+fhir-server/ - based on HAPI FHIR JPA Server Starter
+-------------------------------------------------------------------------------
+Built on the HAPI FHIR JPA Server Starter, release image/v8.8.0-1
+(https://github.com/hapifhir/hapi-fhir-jpaserver-starter), Apache License 2.0,
+Copyright Smile CDR, Inc. and the HAPI FHIR contributors (https://hapifhir.io).
+Changed starter files carry a "Based on HAPI FHIR JPA Server Starter ...
+Modified 2026 by Jose Rodriguez Arroyo" notice; all other starter files are
+unchanged.
+
+-------------------------------------------------------------------------------
+portal/ - based on the Laravel application skeleton
+-------------------------------------------------------------------------------
+Starts from the Laravel application skeleton (https://github.com/laravel/laravel),
+MIT License, Copyright (c) Taylor Otwell. Changed skeleton files carry a
+"Based on the Laravel application skeleton ... Modified 2026 by Jose Rodriguez
+Arroyo" notice; the MIT License text is in portal/LICENSES/MIT-Laravel.txt.
+
+-------------------------------------------------------------------------------
+x12-gateway/ - CAQH CORE schema files
+-------------------------------------------------------------------------------
+x12-gateway/src/main/resources/wsdl/CORERule2.2.0.wsdl and CORERule2.2.0.xsd are
+the WSDL and XML schema of the CAQH CORE Connectivity Rule vC2.2.0, as published
+by CAQH CORE (https://www.caqh.org/core), included for interoperability and not
+covered by this product's license.
+
+-------------------------------------------------------------------------------
+Third-party components used at build or run time (not stored in this repository)
+-------------------------------------------------------------------------------
+Each keeps its own license; the complete lists are the Maven dependency trees
+(fhir-server/pom.xml, x12-gateway/pom.xml), portal/composer.lock and
+portal/package-lock.json. The main ones:
+- HAPI FHIR libraries, Spring Framework / Spring Boot / Spring Web Services /
+  Spring AI, Clinical Reasoning (cqf-fhir-cr), Nimbus JOSE + JWT, Thymeleaf,
+  StAEDI (tests) - Apache-2.0
+- Microsoft JDBC Driver for SQL Server - MIT; PostgreSQL JDBC Driver - BSD-2-Clause;
+  H2 Database Engine - MPL-2.0 or EPL-1.0; Logback - EPL-1.0 or LGPL-2.1;
+  WSDL4J - CPL-1.0; JUnit (tests) - EPL-2.0; Mockito (tests) - MIT
+- Laravel framework and packages, Symfony components, Tailwind CSS, Vite - MIT
+- Web jars of the HAPI test page: Bootstrap, jQuery, Moment.js, Select2 - MIT;
+  Font Awesome - SIL OFL 1.1 / MIT / CC BY 4.0
+- Installed separately, not distributed: Keycloak - Apache-2.0;
+  SoapUI (test runner) - EUPL-1.1
+
+-------------------------------------------------------------------------------
+Standards and trademarks
+-------------------------------------------------------------------------------
+HL7(R), FHIR(R) and the FHIR [FLAME DESIGN](R) are the registered trademarks of
+Health Level Seven International and their use does not constitute endorsement
+by HL7. The FHIR specification is published by HL7 under CC0.
+SMART on FHIR is a project of Boston Children's Hospital (SMART Health IT).
+ASC X12(R) and X12(R) are registered trademarks of the Accredited Standards
+Committee X12. The X12 implementation guides (TR3) are copyrighted by X12 and are
+not included. CAQH(R) and CORE(R) are trademarks of CAQH.
+
+-------------------------------------------------------------------------------
+Test and sample data
+-------------------------------------------------------------------------------
+All names, addresses, identifiers, NPIs, tax ids, member and claim numbers in the
+sample data and tests are fictitious. Any resemblance to real persons or
+organizations is coincidental.

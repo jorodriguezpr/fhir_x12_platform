@@ -1,0 +1,67 @@
+{
+  "_comment": "CAQH CORE test data set for the FHIR store (all names and identifiers are fictitious). Amounts, dates and X12 statuses are what the SoapUI suite's assertions expect. Names are stored in natural casing; the gateway writes them in upper case in X12.",
+  "payers": [
+    {"key": "SAMPLE", "name": "Sample Payer", "identifiers": [["urn:fhir-portal:payer-id", "990000001"], ["urn:fhir-portal:etin", "990000001"]]},
+    {"key": "AHM", "name": "Sample Medicare Plan", "identifiers": [["urn:oid:2.16.840.1.113883.4.4", "990000006"]]},
+    {"key": "ABC", "name": "ABC Insurance", "identifiers": [["urn:fhir-portal:payer-id", "12345"]]},
+    {"key": "ACME", "name": "Acme Insurance", "identifiers": [["urn:fhir-portal:payer-id", "ACMEINS"]]},
+    {"key": "EXAMPLE", "name": "Example Health Plan", "identifiers": [["urn:fhir-portal:payer-id", "EXAMPLE1"]]}
+  ],
+  "providers": [
+    {"npi": "1990000113", "kind": "organization", "name": "Veterans Hospital"},
+    {"npi": "1990000121", "kind": "organization", "name": "Lakeside Medical Clinic"},
+    {"npi": "1234567890", "kind": "organization", "name": "General Practice Associates"},
+    {"npi": "1990000139", "kind": "organization", "name": "Home Hospital"},
+    {"npi": "1990000014", "kind": "organization", "name": "Bayview Behavioral Health"},
+    {"npi": "1990000022", "kind": "organization", "name": "Northside Community Hospital"},
+    {"npi": "1990000030", "kind": "organization", "name": "Riverside Counseling Center"},
+    {"npi": "1990000048", "kind": "organization", "name": "Hillcrest Family Medicine"},
+    {"npi": "1990000055", "kind": "organization", "name": "Oakwood Mental Health Clinic"},
+    {"npi": "1990000063", "kind": "organization", "name": "Pinecrest Medical Group"},
+    {"npi": "1990000071", "kind": "organization", "name": "Meadowbrook Rehabilitation Center"},
+    {"npi": "1990000089", "kind": "organization", "name": "Westfield Health Center"},
+    {"npi": "1990000097", "kind": "organization", "name": "Harborview Psychiatry Group"},
+    {"npi": "1990000105", "kind": "organization", "name": "Summit Wellness Clinic"},
+    {"npi": "1990000154", "kind": "practitioner", "family": "Cornell", "given": ["Gordon"]},
+    {"npi": "1990000147", "kind": "practitioner", "family": "Monroe", "given": ["Grace Y."]}
+  ],
+  "plans": [
+    {"key": "EOPR24-PLAN", "name": "Sample Gold Plan", "payer": "SAMPLE", "benefits": [{"type": "30"}, {"type": "AI", "term": "25"}]}
+  ],
+  "members": [
+    {"key": "AHM-700000113", "payer": "AHM", "policy": "700000113", "relationship": "self", "group": "GROUP555", "family": "Thompson", "given": ["Henry"], "dob": "1928-11-16", "gender": "male", "start": "2010-01-01"},
+    {"key": "SAMPLE-70000000117", "payer": "SAMPLE", "policy": "70000000117", "relationship": "self", "group": "EOPR24", "plan": "EOPR24-PLAN", "family": "Rivera", "given": ["Elena"], "dob": "1983-08-17", "gender": "female", "start": "2011-01-01", "deductible": 0, "address": ["100 Calle Ejemplo", "San Juan", "PR", "00901"]},
+    {"key": "SAMPLE-70000000115", "payer": "SAMPLE", "policy": "70000000117", "memberId": "70000000115", "relationship": "child", "subscriber": "SAMPLE-70000000117", "group": "EOPR24", "plan": "EOPR24-PLAN", "family": "Morales Rivera", "given": ["Gabriel", "J"], "dob": "2005-03-10", "gender": "male", "start": "2011-01-01", "deductible": 0, "address": ["100 Calle Ejemplo", "San Juan", "PR", "00901"]},
+    {"key": "SAMPLE-7000000000101", "payer": "SAMPLE", "policy": "70000000117", "memberId": "7000000000101", "relationship": "child", "subscriber": "SAMPLE-70000000117", "plan": "EOPR24-PLAN", "family": "Castro Rivera", "given": ["Sofia"], "dob": "2008-07-22", "gender": "female", "start": "2011-01-01", "deductible": 0, "address": ["100 Calle Ejemplo", "San Juan", "PR", "00901"]},
+    {"key": "SAMPLE-7000000000106", "payer": "SAMPLE", "policy": "7000000000106", "relationship": "self", "group": "GROUP555", "family": "Bennett Cruz", "given": ["Laura"], "dob": "1963-07-02", "gender": "unknown", "start": "2000-01-01"},
+    {"key": "ABC-7000000000104", "payer": "ABC", "policy": "7000000000104", "relationship": "self", "group": "AMI001", "family": "Walker", "given": ["Ethan", "P"], "dob": "2004-01-01", "gender": "male", "start": "2000-01-01"},
+    {"key": "ABC-7000000000108", "payer": "ABC", "policy": "7000000000108", "relationship": "self", "family": "Hughes", "given": ["Mark"], "dob": "1964-01-16", "gender": "male", "start": "2000-01-01"},
+    {"key": "ABC-700000110", "payer": "ABC", "policy": "700000110", "relationship": "self", "family": "Carter", "given": ["Adam", "N"], "dob": "1972-03-22", "gender": "male", "start": "2000-01-01"},
+    {"key": "ABC-700000112", "payer": "ABC", "policy": "700000112", "relationship": "self", "family": "Palmer Reyes", "given": ["Isaac", "M"], "dob": "1985-07-10", "gender": "male", "start": "2000-01-01"},
+    {"key": "ABC-7000000000116", "payer": "ABC", "policy": "7000000000116", "relationship": "self", "family": "Sanders Ibarra", "given": ["Giovanni"], "dob": "2000-10-22", "gender": "male", "start": "2000-01-01"},
+    {"key": "ABC-7000000000105", "payer": "ABC", "policy": "7000000000105", "relationship": "self", "family": "Harris Avery", "given": ["Caleb"], "dob": "1956-09-30", "gender": "male", "start": "2000-01-01"},
+    {"key": "ABC-700000114", "payer": "ABC", "policy": "700000114", "relationship": "self", "family": "Graham Cole", "given": ["Lucas"], "dob": "1914-06-21", "gender": "male", "start": "2000-01-01"},
+    {"key": "ABC-7000000000100", "payer": "ABC", "policy": "7000000000100", "relationship": "self", "family": "Russell", "given": ["Jason"], "dob": "1978-02-28", "gender": "male", "start": "2000-01-01"},
+    {"key": "ABC-70000000111", "payer": "ABC", "policy": "70000000111", "relationship": "self", "family": "Turner", "given": ["Louis", "V"], "dob": "2001-05-09", "gender": "male", "start": "2000-01-01"},
+    {"key": "SAMPLE-7000000000118", "payer": "SAMPLE", "policy": "7000000000118", "relationship": "self", "group": "GROUP555", "family": "Adams Lane", "given": ["Brenda"], "dob": "1961-05-11", "gender": "female", "start": "2000-05-15", "end": "2029-12-31"},
+    {"key": "SAMPLE-7000000000107", "payer": "SAMPLE", "policy": "7000000000107", "relationship": "self", "group": "GROUP555", "family": "Gallagher Lee", "given": ["Diego"], "dob": "2011-02-15", "gender": "unknown", "start": "2010-01-01", "end": "2029-12-31"},
+    {"key": "SAMPLE-11122333309", "payer": "SAMPLE", "policy": "11122333309", "relationship": "self", "group": "GROUP555", "family": "Smith", "given": ["Robert"], "dob": "1950-12-10", "gender": "male", "start": "2020-01-01", "end": "2026-11-30"},
+    {"key": "SAMPLE-123456789", "payer": "SAMPLE", "policy": "123456789", "relationship": "self", "group": "GROUP555", "family": "Perez", "given": ["Juan"], "dob": "1980-01-01", "gender": "male", "start": "2024-05-15", "end": "2026-11-30"},
+    {"key": "SAMPLE-123456789012", "payer": "SAMPLE", "policy": "123456789012", "relationship": "self", "group": "GROUP555", "family": "Doe", "given": ["John"], "dob": "1980-01-01", "gender": "unknown", "start": "2010-01-01", "end": "2020-12-31", "status": "cancelled"}
+  ],
+  "_claims_comment": "status/line status = X12 STC01 category:status; paid null = not finalized; billType = REF*BLT; pcn = REF*EJ; trace = REF*D9; lines: [qualifier, code, modifiers, charge, paid, units, start, end, lineControl, status]",
+  "claims": [
+    {"key": "A", "member": "ABC-7000000000104", "npi": "1990000014", "payerClaim": "224952358", "status": "F1:1", "created": "2013-02-08", "charge": 40, "paid": 30, "checkDate": "2013-02-08", "check": "000006015", "billType": "111", "pcn": "0000000365", "trace": "13011110I", "start": "2012-12-15", "end": "2012-12-15", "lines": [["HC", "90806", [], 40, 30, 1, "2012-12-15", null, "1", null]]},
+    {"key": "B", "member": "SAMPLE-7000000000106", "npi": "1990000022", "payerClaim": "224952358", "status": "F1:1", "created": "2016-02-18", "charge": 40, "paid": 30, "checkDate": "2016-02-18", "check": "000006016", "pcn": "0000000366", "start": "2016-01-30", "end": "2016-01-30", "lines": [["HC", "90806", [], 40, 30, 1, "2016-01-30", null, "1", null]]},
+    {"key": "C1", "member": "ABC-7000000000108", "npi": "1990000030", "payerClaim": "114020657", "status": "F1:1", "created": "2013-06-28", "charge": 60, "paid": 30, "checkDate": "2013-06-28", "check": "EFT1507309", "start": "2013-06-23", "end": "2013-06-23", "lines": [["HC", "90834", ["MH"], 60, 30, 1, "2013-06-23", null, null, null]]},
+    {"key": "C2", "member": "ABC-7000000000108", "npi": "1990000030", "payerClaim": "787530672", "status": "F2:1", "created": "2013-06-26", "charge": 60, "paid": 0, "start": "2013-06-25", "end": "2013-06-25", "lines": [["HC", "90834", [], 60, 0, 1, "2013-06-25", null, null, "A7:1"]]},
+    {"key": "D", "member": "ABC-700000110", "npi": "1990000048", "payerClaim": "418256640", "status": "F0:686", "created": "2008-06-20", "charge": -89.54, "paid": -40, "checkDate": "2008-04-24", "check": "000001795", "start": "2008-02-29", "end": "2008-02-29", "lines": [["HC", "90806", ["AJ"], -89.54, 40, -1, "2008-02-29", null, null, null]]},
+    {"key": "E", "member": "ABC-700000112", "npi": "1990000055", "payerClaim": "711406759", "status": "P0:187", "created": "2014-07-15", "charge": 250, "paid": null, "billType": "111", "pcn": "110803014094", "start": "2011-06-07", "end": "2011-06-22", "lines": [["HC", "90806", ["AH"], 125, 0, 1, "2011-06-07", null, "11080301409401", "P0:0"], ["HC", "90806", ["AH"], 125, 0, 1, "2011-06-22", null, "11080301409402", "P0:0"]]},
+    {"key": "F", "member": "ABC-7000000000116", "npi": "1990000063", "payerClaim": "81121312", "status": "P0:0", "created": "2010-11-03", "charge": 50, "paid": null, "start": "2010-05-04", "end": "2010-05-04", "lines": [["HC", "90804", ["AH"], 50, 0, 1, "2010-05-04", null, null, "P0:84"], ["HC", "90847", ["AH"], 0, 0, 1, "2010-05-04", null, null, "P0:84"]]},
+    {"key": "G", "member": "ABC-7000000000105", "npi": "1990000071", "payerClaim": "651466608", "status": "P0:0", "created": "2013-04-02", "charge": 1025, "paid": null, "billType": "111", "pcn": "1522266 1", "start": "2013-01-28", "end": "2013-02-04", "lines": [["NU", "0912", [], 1025, 0, 5, "2013-02-05", "2013-02-11", null, "P0:187"]]},
+    {"key": "H", "member": "ABC-700000114", "npi": "1990000089", "payerClaim": "473650574", "status": "P1:3", "created": "2011-09-30", "charge": 73.47, "paid": null, "start": "2010-01-11", "end": "2010-01-11", "lines": [["HC", "99335", ["AJ"], 73.47, 0, 1, "2010-01-11", null, null, null]]},
+    {"key": "I", "member": "ABC-7000000000100", "npi": "1990000097", "payerClaim": "269905659", "status": "P1:20", "created": "2014-08-27", "charge": 55, "paid": null, "billType": "111", "pcn": "0000001776", "start": "2014-06-09", "end": "2014-06-09", "lines": [["HC", "90834", [], 55, 0, 1, "2014-06-09", null, "1", "A2:20"]]},
+    {"key": "J", "member": "ABC-7000000000100", "npi": "1990000097", "payerClaim": "855050022", "status": "A2:38", "created": "2014-08-14", "charge": 55, "paid": null, "billType": "111", "pcn": "0000001776", "start": "2014-06-09", "end": "2014-06-09", "lines": [["HC", "90834", [], 55, 0, 1, "2014-06-09", null, "1", null]]},
+    {"key": "K", "member": "ABC-70000000111", "npi": "1990000105", "payerClaim": "501274785", "status": "F2:1", "created": "2010-02-04", "charge": 45, "paid": 0, "start": "2009-11-21", "end": "2009-11-21", "lines": [["HC", "90806", ["AH"], 45, 0, 1, "2009-11-21", null, null, "A7:1"]]}
+  ]
+}

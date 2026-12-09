@@ -1,0 +1,55 @@
+FHIR Interoperability Platform - FHIR server
+Copyright 2026 Jose Rodriguez Arroyo
+
+Developer: Jose Rodriguez Arroyo <jrpcone@gmail.com>
+GitHub:    https://github.com/jorodriguezpr
+Website:   https://microrepair.net
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Based on HAPI FHIR JPA Server Starter
+-------------------------------------------------------------------------------
+This server is built on the HAPI FHIR JPA Server Starter, release image/v8.8.0-1
+(https://github.com/hapifhir/hapi-fhir-jpaserver-starter), licensed under the
+Apache License, Version 2.0. Copyright Smile CDR, Inc. and the HAPI FHIR
+contributors (https://hapifhir.io).
+
+Files of the starter that were changed carry a "Based on HAPI FHIR JPA Server
+Starter ... Modified 2026 by Jose Rodriguez Arroyo" notice at the top. All other
+starter files are unchanged. The payer operations (ca.uhn.fhir.jpa.starter.payer),
+the SMART on FHIR authorization (ca.uhn.fhir.jpa.starter.smart), the Keycloak
+realm, the SQL scripts and the platform documentation are new work.
+
+-------------------------------------------------------------------------------
+Third-party components used at build or run time (not stored in this source tree)
+-------------------------------------------------------------------------------
+Each component keeps its own license; the complete list is the Maven dependency
+tree of pom.xml (mvn dependency:tree). The main ones:
+- HAPI FHIR libraries (https://hapifhir.io) - Apache-2.0
+- Spring Framework, Spring Boot and Spring AI - Apache-2.0
+- Clinical Reasoning (cqf-fhir-cr) - Apache-2.0
+- Nimbus JOSE + JWT - Apache-2.0
+- Thymeleaf - Apache-2.0
+- Microsoft JDBC Driver for SQL Server - MIT
+- PostgreSQL JDBC Driver - BSD-2-Clause
+- H2 Database Engine - MPL-2.0 or EPL-1.0
+- Logback - EPL-1.0 or LGPL-2.1
+- Web jars of the HAPI test page (Bootstrap, jQuery, Moment.js, Select2 - MIT;
+  Font Awesome - SIL OFL 1.1 / MIT / CC BY 4.0)
+- Keycloak (sign-in server, installed separately, not distributed) - Apache-2.0
+
+-------------------------------------------------------------------------------
+Standards and trademarks
+-------------------------------------------------------------------------------
+HL7(R), FHIR(R) and the FHIR [FLAME DESIGN](R) are the registered trademarks of
+Health Level Seven International and their use does not constitute endorsement
+by HL7. The FHIR specification is published by HL7 under CC0.
+SMART on FHIR is a project of Boston Children's Hospital (SMART Health IT).
+
+-------------------------------------------------------------------------------
+Test and sample data
+-------------------------------------------------------------------------------
+All names, addresses, identifiers, NPIs, member and claim numbers in the sample
+data and tests of this product are fictitious. Any resemblance to real persons
+or organizations is coincidental.

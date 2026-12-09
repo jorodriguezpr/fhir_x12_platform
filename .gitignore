@@ -1,0 +1,48 @@
+# Copyright 2026 Jose Rodriguez Arroyo
+# Developer: Jose Rodriguez Arroyo - https://github.com/jorodriguezpr - https://microrepair.net
+# SPDX-License-Identifier: Apache-2.0
+
+# ---- secrets and local settings (never commit)
+**/keycloak/local-secrets.json
+fhir-server/config/secrets.yaml
+x12-gateway/config/secrets.yml
+*.p12
+*.jks
+*.pem
+# self-signed test certificates used by the TLS tests (fictitious, localhost only)
+!fhir-server/src/test/resources/platform/**/*.pem
+!x12-gateway/src/test/resources/platform/**/*.pem
+*.key
+.env
+*.local.json
+
+# ---- build output and dependencies
+**/target/
+portal/vendor/
+portal/node_modules/
+portal/public/build/
+portal/public/hot
+portal/storage/*.key
+portal/database/*.sqlite
+__pycache__/
+*.pyc
+
+# ---- logs and test run output
+logs/
+!portal/storage/logs/
+*.log
+x12-gateway/soapui/results/
+RtIcCoreSoapBinding_TestSuite-*.txt
+
+# ---- IDE and OS files
+.idea/
+*.iml
+.vscode/
+nbproject/
+nb-configuration.xml
+nbactions.xml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

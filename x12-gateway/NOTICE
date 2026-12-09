@@ -1,0 +1,45 @@
+FHIR Interoperability Platform - HIPAA X12 gateway (CAQH CORE)
+Copyright 2026 Jose Rodriguez Arroyo
+
+Developer: Jose Rodriguez Arroyo <jrpcone@gmail.com>
+GitHub:    https://github.com/jorodriguezpr
+Website:   https://microrepair.net
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Included third-party files
+-------------------------------------------------------------------------------
+src/main/resources/wsdl/CORERule2.2.0.wsdl and CORERule2.2.0.xsd are the
+WSDL and XML schema of the CAQH CORE Connectivity Rule vC2.2.0, as published by
+CAQH CORE (https://www.caqh.org/core). They are included so that trading partners
+can use the standard CORE envelope; they are not covered by this product's
+license. CAQH(R) and CORE(R) are trademarks of CAQH.
+
+-------------------------------------------------------------------------------
+Third-party components used at build or run time (not stored in this source tree)
+-------------------------------------------------------------------------------
+Each component keeps its own license (see pom.xml, mvn dependency:tree):
+- Spring Boot and Spring Web Services - Apache-2.0
+- HAPI FHIR client and R4 structures (https://hapifhir.io) - Apache-2.0
+- WSDL4J - CPL-1.0
+- StAEDI (tests only) - Apache-2.0
+- JUnit (tests only) - EPL-2.0; Mockito (tests only) - MIT
+- SoapUI (test runner, installed separately, not distributed) - EUPL-1.1
+
+-------------------------------------------------------------------------------
+Standards and trademarks
+-------------------------------------------------------------------------------
+ASC X12(R) and X12(R) are registered trademarks of the Accredited Standards
+Committee X12. The X12 implementation guides (TR3: 005010X279A1, 005010X212,
+005010X231A1) are copyrighted by X12 and are NOT included; licensees of X12 obtain
+them from X12 (https://x12.org).
+HL7(R) and FHIR(R) are the registered trademarks of Health Level Seven
+International and their use does not constitute endorsement by HL7.
+
+-------------------------------------------------------------------------------
+Test data
+-------------------------------------------------------------------------------
+All names, addresses, member ids, NPIs, tax ids and claim numbers in the test data
+(tools/caqh-test-data.json) and in the SoapUI suites are fictitious. Any
+resemblance to real persons or organizations is coincidental.

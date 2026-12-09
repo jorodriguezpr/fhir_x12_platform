@@ -1,0 +1,106 @@
+{
+  "realm": "fhir",
+  "users": [
+    {
+      "username": "admin.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "email": "admin.demo@example.org",
+      "realmRoles": [
+        "fhir-admin",
+        "fhir-user"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${FHIR_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "staff.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Claims",
+      "lastName": "Staff",
+      "email": "staff.demo@example.org",
+      "realmRoles": [
+        "fhir-user"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${FHIR_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "patient.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Andrew",
+      "lastName": "Collins",
+      "email": "patient.demo@example.org",
+      "attributes": {
+        "patient": [
+          "1052"
+        ],
+        "fhirUser": [
+          "Patient/1052"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${FHIR_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "insurer.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Plan",
+      "lastName": "Staff",
+      "email": "insurer.demo@example.org",
+      "attributes": {
+        "insurer": [
+          "urn:payerdb:organization|INS-BHP-001"
+        ]
+      },
+      "realmRoles": [
+        "fhir-insurer"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${FHIR_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "test_270",
+      "enabled": true,
+      "firstName": "CAQH",
+      "lastName": "Test Partner",
+      "email": "test-partner@example.org",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${X12_PARTNER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "x12-partner"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# Copyright 2026 Jose Rodriguez Arroyo
+# Developer: Jose Rodriguez Arroyo <jrpcone@gmail.com> - https://github.com/jorodriguezpr - https://microrepair.net
+# SPDX-License-Identifier: Apache-2.0
+# HIPAA X12 gateway: CAQH CORE Rule 2.2.0 SOAP endpoint in front of the platform's FHIR server.
+# No secrets here: they come from config/secrets.yml (git-ignored, see config/secrets.example.yml)
+# or from environment variables (GATEWAY_OAUTH_CLIENT_SECRET, SERVER_SSL_KEY_STORE_PASSWORD, ...).
+
+spring:
+  application:
+    name: hipaa-x12-gateway
+  config:
+    import: optional:file:./config/secrets.yml
+  main:
+    banner-mode: off
+
+server:
+  port: ${GATEWAY_PORT:8443}
+  ssl:
+    enabled: ${GATEWAY_TLS:true}
+    key-store: ${GATEWAY_KEYSTORE:file:./config/gateway-keystore.p12}
+    key-store-type: PKCS12
+    # key-store-password: in config/secrets.yml
+
+gateway:
+  fhir:
+    base-url: ${FHIR_BASE_URL:http://localhost:8080/fhir}
+    timeout-seconds: 20
+  oauth:
+    token-url: ${KEYCLOAK_TOKEN_URL:http://localhost:8180/realms/fhir/protocol/openid-connect/token}
+    client-id: x12-gateway
+    # client-secret: in config/secrets.yml
+    scope: system/*.cruds
+  partners:
+    role: x12-partner
+    cache-seconds: 300
+
+logging:
+  level:
+    root: INFO
+    # never DEBUG in production: no X12 payload (PHI) is logged at any level by the gateway itself
+    com.jose.hippa: INFO
+  file:
+    name: logs/x12-gateway.log

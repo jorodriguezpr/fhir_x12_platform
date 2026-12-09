@@ -1,0 +1,41 @@
+FHIR Interoperability Platform - Portal
+Copyright 2026 Jose Rodriguez Arroyo
+
+Developer: Jose Rodriguez Arroyo <jrpcone@gmail.com>
+GitHub:    https://github.com/jorodriguezpr
+Website:   https://microrepair.net
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Based on the Laravel application skeleton
+-------------------------------------------------------------------------------
+The portal starts from the Laravel application skeleton (laravel/laravel,
+https://github.com/laravel/laravel), MIT License, Copyright (c) Taylor Otwell.
+Skeleton files that were changed carry a "Based on the Laravel application
+skeleton ... Modified 2026 by Jose Rodriguez Arroyo" notice; their changes are
+under Apache-2.0 and the original parts stay under the MIT License, whose full
+text is in LICENSES/MIT-Laravel.txt. Unchanged skeleton files are under the MIT
+License only.
+
+-------------------------------------------------------------------------------
+Third-party components used at build or run time (not stored in this source tree)
+-------------------------------------------------------------------------------
+Each component keeps its own license; the complete lists are composer.lock
+(PHP) and package-lock.json (JavaScript). The main ones:
+- Laravel framework and Laravel packages - MIT
+- Symfony components - MIT
+- Tailwind CSS - MIT
+- Vite and laravel-vite-plugin - MIT
+
+-------------------------------------------------------------------------------
+Standards and trademarks
+-------------------------------------------------------------------------------
+HL7(R), FHIR(R) and the FHIR [FLAME DESIGN](R) are the registered trademarks of
+Health Level Seven International and their use does not constitute endorsement
+by HL7.
+
+-------------------------------------------------------------------------------
+Test data
+-------------------------------------------------------------------------------
+All names and identifiers in the tests are fictitious.
