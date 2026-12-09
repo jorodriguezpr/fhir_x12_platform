@@ -9,16 +9,25 @@ An open-source healthcare interoperability platform on HL7 FHIR R4: insurance el
 pre-authorizations, provider directory and payment validation, exchanged through the standard FHIR REST API and
 secured with SMART on FHIR (OAuth 2.0). Built on the HAPI FHIR JPA Server Starter (below).
 
+## Developer notes
+
+This project integrates multiple projects I worked on for months during 2025–2026. It is a personal project to learn and gain more experience with the HL7 FHIR standard, and with how to integrate a FHIR server with an existing HIPAA X12 / CAQH gateway that I built as another learning challenge.
+
+You can use or modify this project to fit your needs. You can also consider hiring us to add the features you need or to make this code work for you.
+
 **Start here: [docs/PLATFORM.md](docs/PLATFORM.md)** (parts, running without Docker, API for other systems, security).
 
 Added to the starter:
 
 - `src/main/java/ca/uhn/fhir/jpa/starter/payer`: `Claim/$submit`, `CoverageEligibilityRequest/$submit`, `$import-payer-data`
 - `src/main/java/ca/uhn/fhir/jpa/starter/smart`: SMART on FHIR token checks and scopes, `/.well-known/smart-configuration`
+- `src/main/java/ca/uhn/fhir/jpa/starter/eligibilityfeed`: eligibility feeds from insurers' SQL Server tables ([docs/ELIGIBILITY-FEED.md](docs/ELIGIBILITY-FEED.md))
+- `src/main/java/ca/uhn/fhir/jpa/starter/platform`: shared platform settings, TLS certificate and database connections ([docs/ADMINISTRATION.md](docs/ADMINISTRATION.md))
 - `keycloak/`: authorization server realm and a start script (no Docker needed)
-- `sql/`: payer database scripts; `config/secrets.example.yaml`: where passwords go (never in `application.yaml`)
+- `sql/`: payer database and eligibility import scripts; `config/secrets.example.yaml`: where passwords go (never in `application.yaml`)
 
-The web portal is the separate Laravel project `fhir-portal`.
+The web portal is the separate Laravel project `fhir-portal`, and the X12 / CAQH CORE gateway is the separate project
+`hipaa-eligibility-service`. Published together as [fhir_x12_platform](https://github.com/jorodriguezpr/fhir_x12_platform).
 
 ---
 
