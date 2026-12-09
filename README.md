@@ -13,9 +13,7 @@ This project integrates multiple projects I worked on for months during 2025–2
 
 ## What it is
 
-An open-source healthcare interoperability platform built on **HL7 FHIR R4**. Payers, providers and their
-systems use it to check **eligibility**, submit and follow **claims**, keep a **provider directory** and
-reconcile **payments**. It does this through three interfaces that share **one FHIR store**:
+An open-source healthcare interoperability platform built on **HL7 FHIR R4**. Payers, providers and their systems use it to check **eligibility**, submit and follow **claims**, keep a **provider directory** and reconcile **payments**. It does this through three interfaces that share **one FHIR store**:
 
 - the standard **FHIR REST API**, secured with **SMART on FHIR / OAuth 2.0**;
 - a **web portal** for staff and insurance companies;
