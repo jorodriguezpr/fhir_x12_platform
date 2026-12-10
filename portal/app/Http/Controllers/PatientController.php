@@ -96,9 +96,10 @@ class PatientController extends Controller
         return view('patients.form', ['patient' => null]);
     }
 
-    public function store(Request $request, FhirClient $fhir): RedirectResponse
+    public function store(Request $request, FhirClient $fhir, RecordManager $records): RedirectResponse
     {
-        $patient = $this->fill(['resourceType' => 'Patient', 'active' => true], $this->validated($request));
+        // insurer staff: the created-by tag makes the new patient one of the insurer's members at once
+        $patient = $records->tagCreatedBy($this->fill(['resourceType' => 'Patient', 'active' => true], $this->validated($request)));
         $created = $fhir->create($patient);
 
         return redirect()->route('patients.show', $created['id'])->with('status', 'Patient '.Fhir::name($created).' added.');

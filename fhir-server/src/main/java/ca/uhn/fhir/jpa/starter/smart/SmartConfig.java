@@ -4,6 +4,7 @@
 package ca.uhn.fhir.jpa.starter.smart;
 
 import org.slf4j.Logger;
+import ca.uhn.fhir.jpa.api.dao.DaoRegistry;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -29,8 +30,13 @@ public class SmartConfig {
 	}
 
 	@Bean
-	public SmartAuthorizationInterceptor smartAuthorizationInterceptor(SmartTokenValidator validator) {
-		return new SmartAuthorizationInterceptor(validator);
+	public InsurerMembership insurerMembership(DaoRegistry daoRegistry) {
+		return new InsurerMembership(daoRegistry);
+	}
+
+	@Bean
+	public SmartAuthorizationInterceptor smartAuthorizationInterceptor(SmartTokenValidator validator, InsurerMembership membership) {
+		return new SmartAuthorizationInterceptor(validator, membership);
 	}
 
 	@Bean

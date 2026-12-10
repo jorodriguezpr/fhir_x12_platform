@@ -49,6 +49,20 @@ public class SmartProperties {
 	/** Role a client (client-credentials service account) must have for {@code system/} scopes to count. */
 	private String systemRole = "fhir-system";
 
+	/**
+	 * Role of an insurance company's staff. Their {@code user/} scopes only reach the insurer's own members and
+	 * records (see {@link InsurerAccess}); the insurer comes from the token claim {@code insurer}.
+	 */
+	private String insurerRole = "fhir-insurer";
+
+	public String getInsurerRole() {
+		return insurerRole;
+	}
+
+	public void setInsurerRole(String insurerRole) {
+		this.insurerRole = insurerRole;
+	}
+
 	public boolean isEnabled() {
 		return enabled;
 	}

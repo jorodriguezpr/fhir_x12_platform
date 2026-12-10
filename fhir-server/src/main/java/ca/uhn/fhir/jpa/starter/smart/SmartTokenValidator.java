@@ -101,16 +101,27 @@ public class SmartTokenValidator {
 					.filter(s -> s.context() != SmartScope.Context.USER || roles.contains(props.getUserRole()))
 					.filter(s -> s.context() != SmartScope.Context.SYSTEM || roles.contains(props.getSystemRole()))
 					.toList();
+			boolean admin = roles.contains(props.getAdminRole());
+			boolean insurerStaff = !admin && roles.contains(props.getInsurerRole());
 			return new SmartPrincipal(subject, claims.getStringClaim("patient"), claims.getStringClaim("fhirUser"),
-					granted, roles.contains(props.getAdminRole()));
+					granted, admin, insurerStaff, insurerStaff ? claims.getStringClaim("insurer") : null);
 		} catch (ParseException e) {
 			throw new InvalidTokenException("unreadable claims: " + e.getMessage());
 		}
 	}
 
-	/** The caller's identity and SMART permissions, taken from a valid token. */
+	/**
+	 * The caller's identity and SMART permissions, taken from a valid token. {@code insurerStaff}: staff of an
+	 * insurance company (insurer role, not admin), whose {@code user/} scopes are limited to the insurer named by
+	 * {@code insurer} (the token's insurer claim: "Organization/{id}" or an identifier "system|value").
+	 */
 	public record SmartPrincipal(String subject, String patientId, String fhirUser, List<SmartScope> scopes,
-			boolean admin) {}
+			boolean admin, boolean insurerStaff, String insurer) {
+
+		public SmartPrincipal(String subject, String patientId, String fhirUser, List<SmartScope> scopes, boolean admin) {
+			this(subject, patientId, fhirUser, scopes, admin, false, null);
+		}
+	}
 
 	public static class InvalidTokenException extends RuntimeException {
 		public InvalidTokenException(String message) {

@@ -9,6 +9,7 @@ use App\Services\FhirClient;
 use App\Services\RecordManager;
 use App\Support\Fhir;
 use App\Support\PaymentValidator;
+use App\Support\PortalUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -55,8 +56,9 @@ class PaymentController extends Controller
 
     public function create(Request $request, FhirClient $fhir): View
     {
-        $insurers = FhirClient::resources($fhir->search('Organization', ['type' => 'ins', '_count' => 100, '_sort' => 'name']), 'Organization');
-        $issuer = $request->query('insurer');
+        $insurers = app(RecordManager::class)->insurerChoices(
+            FhirClient::resources($fhir->search('Organization', ['type' => 'ins', '_count' => 100, '_sort' => 'name']), 'Organization'));
+        $issuer = $request->query('insurer') ?? (count($insurers) === 1 && PortalUser::fromSession()?->isInsurer() ? $insurers[0]['id'] : null);
         $responses = [];
         if ($issuer) {
             $cancelled = $this->cancelledClaims($fhir);

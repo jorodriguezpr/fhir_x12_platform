@@ -30,6 +30,9 @@ class RecordManager
 
     public const NETWORK_CODE = 'network-provider';
 
+    /** Stands for records the user may not see (another insurer's) in a delete plan's blockers. */
+    public const OTHER_ORGANIZATION = 'Restricted/other-organization';
+
     /** Types managed through the generic enable/disable and delete actions. */
     public const TYPES = ['Patient', 'Coverage', 'Claim', 'CoverageEligibilityResponse', 'PaymentReconciliation',
         'Practitioner', 'Organization', 'PractitionerRole', 'OrganizationAffiliation'];
@@ -70,6 +73,21 @@ class RecordManager
         session([$key => $ref]);
 
         return $ref;
+    }
+
+    /**
+     * The insurance companies the signed-in user may pick: insurer staff only their own (the FHIR server refuses
+     * the others anyway), everyone else all of them.
+     */
+    public function insurerChoices(array $organizations): array
+    {
+        $user = PortalUser::fromSession();
+        if (! $user?->isInsurer() || $user->isAdmin()) {
+            return $organizations;
+        }
+        $mine = $this->insurerRef($user);
+
+        return array_values(array_filter($organizations, fn ($o) => 'Organization/'.($o['id'] ?? '') === $mine));
     }
 
     /** Whether the user may edit / disable / delete this particular record. */
@@ -197,7 +215,15 @@ class RecordManager
     /** Resources that reference Type/id, by "Type/id". */
     private function referrers(string $type, string $id): array
     {
-        $bundle = $this->fhir->search($type, ['_id' => $id, '_revinclude' => '*', '_count' => 200]);
+        try {
+            $bundle = $this->fhir->search($type, ['_id' => $id, '_revinclude' => '*', '_count' => 200]);
+        } catch (FhirException $e) {
+            if ($e->status !== 403) {
+                throw $e;
+            }
+            // insurer staff: records of another insurer use it, so it is not theirs to delete
+            return [self::OTHER_ORGANIZATION => []];
+        }
         $out = [];
         foreach ($bundle['entry'] ?? [] as $e) {
             $r = $e['resource'] ?? null;
@@ -271,7 +297,7 @@ class RecordManager
         $labels = ['Claim' => 'claim', 'ClaimResponse' => 'claim adjudication', 'Coverage' => 'coverage', 'PaymentReconciliation' => 'payment',
             'CoverageEligibilityRequest' => 'eligibility request', 'CoverageEligibilityResponse' => 'eligibility answer', 'Observation' => 'observation',
             'PractitionerRole' => 'provider role', 'OrganizationAffiliation' => 'organization link', 'Patient' => 'patient', 'Organization' => 'organization',
-            'Practitioner' => 'provider'];
+            'Practitioner' => 'provider', 'Restricted' => 'record of another organization'];
         $counts = [];
         foreach ($refs as $ref) {
             $type = explode('/', $ref)[0];

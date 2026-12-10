@@ -223,6 +223,7 @@ class CoverageController extends Controller
 
     private function insurers(FhirClient $fhir): array
     {
-        return FhirClient::resources($fhir->search('Organization', ['type' => 'ins', '_count' => 100, '_sort' => 'name']), 'Organization');
+        return app(RecordManager::class)->insurerChoices(
+            FhirClient::resources($fhir->search('Organization', ['type' => 'ins', '_count' => 100, '_sort' => 'name']), 'Organization'));
     }
 }

@@ -140,7 +140,8 @@ class EligibilityController extends Controller
         $patientId = $request->query('patient');
         $patient = $patientId ? $fhir->read('Patient', $patientId) : null;
         $coverages = [];
-        $insurers = FhirClient::resources($fhir->search('Organization', ['type' => 'ins', '_count' => 100, '_sort' => 'name']), 'Organization');
+        $insurers = app(RecordManager::class)->insurerChoices(
+            FhirClient::resources($fhir->search('Organization', ['type' => 'ins', '_count' => 100, '_sort' => 'name']), 'Organization'));
         if ($patient) {
             $coverages = FhirClient::resources($fhir->search('Coverage', ['beneficiary' => 'Patient/'.$patientId, '_count' => 50]), 'Coverage');
         }

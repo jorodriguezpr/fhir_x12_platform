@@ -79,6 +79,36 @@ class RecordManagementTest extends TestCase
         $this->assertSame('Rivera', $created['name'][0]['family']);
         $this->assertSame('San Juan', $created['address'][0]['city']);
         $this->assertSame(['system' => 'urn:fhir-portal:patient', 'value' => 'MRN-77'], $created['identifier'][0]);
+        $this->assertSame(['urn:fhir-portal:created-by', self::INSURER], [$created['meta']['tag'][0]['system'], $created['meta']['tag'][0]['code']],
+            'the tag makes the new patient one of the insurer\'s members on the FHIR server');
+    }
+
+    public function test_insurer_staff_only_pick_their_own_insurer(): void
+    {
+        $orgs = self::bundle([
+            ['resourceType' => 'Organization', 'id' => '1109', 'name' => 'Bayshore Health Plan'],
+            ['resourceType' => 'Organization', 'id' => '2025', 'name' => 'Sample Payer'],
+        ]);
+        $this->fakeFhir(['GET /Organization?type=ins' => $orgs, 'GET /Patient/1052' => $this->patient]);
+        $this->signInInsurer()->get('/eligibility/new?patient=1052')->assertOk()->assertSee('Bayshore Health Plan')->assertDontSee('Sample Payer');
+        $this->signInInsurer()->get('/payments/new')->assertOk()->assertSee('Bayshore Health Plan')->assertDontSee('Sample Payer');
+        $this->signIn(['fhir-user'])->get('/eligibility/new?patient=1052')->assertOk()->assertSee('Bayshore Health Plan')->assertSee('Sample Payer');
+    }
+
+    public function test_records_of_another_insurer_block_a_delete(): void
+    {
+        Http::fake(function (Request $request) {
+            if (str_contains(urldecode((string) parse_url($request->url(), PHP_URL_QUERY)), '_revinclude=*')) {
+                return Http::response(['resourceType' => 'OperationOutcome', 'issue' => [['severity' => 'error', 'code' => 'forbidden']]], 403);
+            }
+            if (str_ends_with(parse_url($request->url(), PHP_URL_PATH), '/Patient/1052')) {
+                return Http::response($this->patient);
+            }
+
+            return Http::response(self::bundle([]));
+        });
+        $this->signInInsurer()->delete('/records/Patient/1052')->assertSessionHasErrors('delete');
+        $this->assertStringContainsString('1 record of another organization', session('errors')->first('delete'));
     }
 
     public function test_editing_a_patient_keeps_what_the_form_does_not_show(): void
